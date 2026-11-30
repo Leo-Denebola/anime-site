@@ -1,0 +1,11 @@
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.tar.gz
+*secret*.yml
+*secret*.yaml

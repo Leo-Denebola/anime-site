@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anime-backend
+  namespace: anime-site
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: anime-backend
+  template:
+    metadata:
+      labels:
+        app: anime-backend
+    spec:
+      containers:
+        - name: backend
+          image: leodenebola/anime-backend:0.1
+          ports:
+            - containerPort: 8001
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: anime-db-secret
+                  key: DATABASE_URL
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8001
+            initialDelaySeconds: 5
+            periodSeconds: 10
