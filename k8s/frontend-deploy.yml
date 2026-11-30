@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: leodenebola/anime-frontend:0.1
+          image: leodenebola/anime-frontend:0a2fad1
           ports:
             - containerPort: 80
           readinessProbe:
