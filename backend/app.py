@@ -1,6 +1,7 @@
 import os
 from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask, request, jsonify
+from prometheus_client import Gauge
 import psycopg
 from psycopg.rows import dict_row
 app=Flask(__name__)
@@ -8,6 +9,25 @@ metrics = PrometheusMetrics(app)
 app.config['MAX_CONTENT_LENGTH']=4*1024*1024
 
 def db(): return psycopg.connect(os.environ['DATABASE_URL'], row_factory=dict_row)
+# PostgreSQL 연결 상태 메트릭
+db_status = Gauge(
+    'anime_db_connection_status',
+    'PostgreSQL connection status'
+)
+
+def check_db_connection():
+    try:
+        with psycopg.connect(
+            os.environ['DATABASE_URL'],
+            connect_timeout=3
+        ) as conn:
+            conn.execute('SELECT 1')
+        return 1
+    except Exception:
+        return 0
+
+db_status.set_function(check_db_connection)
+
 @app.get('/api/health')
 def health():
     with db() as c: c.execute('SELECT 1')
