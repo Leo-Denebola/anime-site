@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: leodenebola/anime-backend:a988e7c
+          image: leodenebola/anime-backend:19ece2e
           ports:
             - containerPort: 8001
           env:
