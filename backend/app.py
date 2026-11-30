@@ -1,8 +1,10 @@
 import os
+from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask, request, jsonify
 import psycopg
 from psycopg.rows import dict_row
 app=Flask(__name__)
+metrics = PrometheusMetrics(app)
 app.config['MAX_CONTENT_LENGTH']=4*1024*1024
 
 def db(): return psycopg.connect(os.environ['DATABASE_URL'], row_factory=dict_row)

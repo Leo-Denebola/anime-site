@@ -3,11 +3,14 @@ kind: Service
 metadata:
   name: backend
   namespace: anime-site
+  labels:
+    app: anime-backend
 spec:
   type: ClusterIP
   selector:
     app: anime-backend
   ports:
-    - port: 8001
+    - name: http
+      port: 8001
       targetPort: 8001
       protocol: TCP
